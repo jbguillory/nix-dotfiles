@@ -1,0 +1,8 @@
+alias cat='bat'
+alias ls='eza'
+alias vi='nvim'
+alias vim='nvim'
+alias k='kubectl'
+alias creds='source ~/.config/2fctl/credentials.sh'
+
+complete -o default -F __start_kubectl k
