@@ -1,5 +1,6 @@
 alias cat='bat'
 alias ls='eza'
+alias ll='ls -alh'
 alias vi='nvim'
 alias vim='nvim'
 alias k='kubectl'
@@ -28,6 +29,8 @@ alias gpc="find . -mindepth 1 -maxdepth 1 -type d | xargs -P5 -I{} git -C {} pul
 # git commit sign w/ gitmessage template
 alias gct="git commit --template ~/.gitmessage"
 alias gcat="git commit --all --template ~/.gitmessage"
+alias gcam="git commit --all --template ~/.gitmessage -m"
+alias gaa="git add -A"
 
 # Kubectl extras
 alias kak="kubectl apply -k"
