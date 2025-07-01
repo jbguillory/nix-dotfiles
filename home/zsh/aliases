@@ -6,7 +6,7 @@ alias vim='nvim'
 alias k='kubectl'
 alias creds='source ~/.config/2fctl/credentials.sh'
 
-complete -o default -F __start_kubectl k
+complete -o default -F __start_kubectl 0x7c73
 
 # Zsh config shortcuts
 alias zali="vi $HOME/.zsh_aliases"
@@ -31,6 +31,7 @@ alias gct="git commit --template ~/.gitmessage"
 alias gcat="git commit --all --template ~/.gitmessage"
 alias gcam="git commit --all --template ~/.gitmessage -m"
 alias gaa="git add -A"
+alias gfix="git commit --fixup=HEAD"
 
 # Kubectl extras
 alias kak="kubectl apply -k"
