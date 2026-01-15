@@ -1,7 +1,3 @@
 [user]
   email = <work-email>
   name = Christian Rolland
-  signingkey = F0A5BAA82FA52614
-
-[commit]
-  gpgsign = true
