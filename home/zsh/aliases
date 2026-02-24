@@ -7,6 +7,7 @@ alias k='kubectl'
 alias creds='source ~/.config/2fctl/credentials.sh'
 alias acreds='source ~/.config/2fctl/azCredentials.sh'
 alias gcreds='source ~/.config/2fctl/gcpCredentials.sh'
+alias rb='sudo darwin-rebuild switch --flake .'
 
 
 complete -o default -F __start_kubectl 0x7c73
