@@ -5,7 +5,8 @@
 1. In `default.nix`, set the `nixos-hardware` module to your exact board.
 2. In `disko.nix`, set the swap size to at least your RAM if you want hibernate.
 3. Push this branch so the installer can clone it.
-4. Check with IT that a NixOS laptop is allowed on work systems (MDM, Appgate posture checks).
+4. Check with IT that a NixOS laptop is allowed on work systems (MDM or endpoint
+   requirements). No Appgate client is installed on the Framework.
 
 ## Install
 
