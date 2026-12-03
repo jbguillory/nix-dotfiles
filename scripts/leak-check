@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Fail if lines ADDED in a git revision range match sensitive patterns.
+#
+#   scripts/leak-check origin/main..HEAD
+#   scripts/leak-check <sha> --not --remotes      # commits not on any remote
+#
+# Only added lines are checked; existing history is not re-scanned.
+#
+# Patterns:
+#   - built in (below): generic credential formats only
+#   - ${XDG_CONFIG_HOME:-~/.config}/git/leak-patterns: your own, one extended
+#     regex per line. Organisation-specific patterns (company email domain,
+#     account names, internal hostnames) go HERE, never in this public repo.
+#     Template: .githooks/leak-patterns.example
+#
+# Exceptions:
+#   - ${XDG_CONFIG_HOME:-~/.config}/git/leak-allow: one extended regex per line;
+#     matching lines are ignored. Template: .githooks/leak-allow.example
+#   - a line containing the marker "leak-check: allow" is ignored
+#   - skip the hook once: git push --no-verify
+#
+# In CI (CI=true) only file names are printed, since logs of a public repo
+# are public too.
+set -euo pipefail
+
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}/git"
+patterns=$(mktemp)
+allow=$(mktemp)
+trap 'rm -f "$patterns" "$allow"' EXIT
+
+cat >"$patterns" <<'EOF'
+-----BEGIN [A-Z ]*PRIVATE KEY-----
+(AKIA|ASIA)[0-9A-Z]{16}
+gh[pousr]_[A-Za-z0-9]{36,}
+github_pat_[A-Za-z0-9_]{40,}
+glpat-[A-Za-z0-9_-]{20,}
+xox[abprs]-[A-Za-z0-9-]{10,}
+EOF
+# Strip comments and blank lines from the local files.
+if [ -f "$cfg/leak-patterns" ]; then grep -vE '^[[:space:]]*(#|$)' "$cfg/leak-patterns" >>"$patterns" || true; fi
+if [ -f "$cfg/leak-allow" ]; then grep -vE '^[[:space:]]*(#|$)' "$cfg/leak-allow" >"$allow" || true; fi
+
+# Added lines as "path: content". --no-merges: a merge's content is checked
+# through the commits it brings in.
+hits=$(
+  git log -p --no-merges --no-color --unified=0 --format='' "$@" \
+    | awk '/^\+\+\+ /{ f = substr($0, 7); next } /^\+/{ print f ": " substr($0, 2) }' \
+    | grep -E -f "$patterns" \
+    | grep -v 'leak-check: allow' \
+    | if [ -s "$allow" ]; then grep -vE -f "$allow"; else cat; fi
+) || true
+
+if [ -z "$hits" ]; then
+  exit 0
+fi
+
+echo "leak-check: added lines match sensitive patterns:" >&2
+if [ "${CI:-}" = "true" ]; then
+  printf '%s\n' "$hits" | cut -d: -f1 | sort -u | sed 's/^/  /' >&2
+else
+  printf '%s\n' "$hits" | cut -c1-200 | sed 's/^/  /' >&2
+fi
+cat >&2 <<EOF
+
+Remove them, or if intended: add a regex to $cfg/leak-allow,
+or append the marker "leak-check: allow" to the line.
+Skip once: git push --no-verify
+EOF
+exit 1

@@ -1,0 +1,33 @@
+# Backstop for .githooks/pre-push: runs scripts/leak-check on the pushed or
+# PR commits. Only the generic built-in patterns apply here (local pattern
+# files never reach CI), and only file names are printed.
+name: leak-check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  leak-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check added lines
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then
+            scripts/leak-check "$BASE..HEAD"
+          elif [ -n "$BEFORE" ] && ! [[ "$BEFORE" =~ ^0+$ ]]; then
+            scripts/leak-check "$BEFORE..HEAD"
+          else
+            # New branch: check commits that are not on the default branch.
+            scripts/leak-check HEAD --not origin/main
+          fi

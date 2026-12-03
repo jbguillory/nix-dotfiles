@@ -1,0 +1,18 @@
+# Template for ~/.config/git/leak-patterns (LOCAL ONLY, never commit the real one).
+#
+# One extended regex (grep -E) per line. A pushed commit that ADDS a matching
+# line is blocked by .githooks/pre-push. Put organisation-specific patterns
+# here; the public scripts/leak-check only knows generic credential formats.
+#
+#   cp .githooks/leak-patterns.example ~/.config/git/leak-patterns
+#   then replace the placeholders below.
+
+# Work email addresses
+@<your-company-domain>\.com
+
+# Internal hostnames (Git server, registries, wikis)
+<internal-git-host>\.<domain>
+
+# Cloud account / role naming conventions, e.g. prod account aliases
+<account-prefix>_[a-z0-9_]+
+<RoleName>Administrator
