@@ -12,12 +12,7 @@
       export EDITOR=VIM
     '';
     initContent = ''
-    ''
-    + lib.optionalString pkgs.stdenv.isDarwin ''
-      eval "$(/opt/homebrew/bin/brew shellenv)"
-    ''
-    + ''
-      export PATH="$HOME/go/bin:$PATH" # keep Go tools (ProjectDiscovery httpx) ahead of Homebrew
+      export PATH="$HOME/go/bin:$PATH" # Go tools installed with `go install`
       eval "$(zoxide init zsh)"
       # Navigation
       setopt AUTO_CD
@@ -47,16 +42,7 @@
       autoload -Uz ~/.config/zsh/functions/*
 
       # FZF
-    ''
-    + (if pkgs.stdenv.isDarwin then ''
-      if [ $(command -v "fzf") ]; then
-        source $(brew --prefix fzf)/shell/completion.zsh
-        source $(brew --prefix fzf)/shell/key-bindings.zsh
-      fi
-    '' else ''
       command -v fzf >/dev/null && source <(fzf --zsh)
-    '')
-    + ''
 
       # Direnv
       eval "$(direnv hook zsh)"

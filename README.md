@@ -1,23 +1,21 @@
 # nix-dotfiles
 
-One flake for my machines: nix-darwin + home-manager on the MacBook, and
-NixOS + home-manager on the Framework laptop.
+NixOS + home-manager config for my Framework laptop, as one flake. (The old
+nix-darwin MacBook config is in git history before its removal commit.)
 
 | Path | What |
 |---|---|
-| `flake.nix` | inputs, and the `MacBook-Pro` / `framework` configurations |
-| `hosts/macbook/` | nix-darwin system config, Homebrew |
+| `flake.nix` | inputs and the `framework` configuration |
 | `hosts/framework/` | NixOS system config, disk layout, install runbook (`INSTALL.md`) |
 | `modules/nixos/` | NixOS modules (Hyprland desktop, fingerprint lid fix) |
-| `home/` | home-manager: `home.nix` shared, `darwin.nix` Mac, `linux/` Framework |
-| `home/claude*` | Claude Code config and skills (Framework) |
+| `home/` | home-manager: `home.nix` (shell, git, editors), `linux/` (desktop, Claude Code) |
+| `home/claude*` | Claude Code config and skills |
 | `.githooks/`, `scripts/leak-check` | pre-push guard against publishing sensitive lines |
 
 Apply changes:
 
 ```sh
-nh darwin switch   # Mac (or: sudo darwin-rebuild switch --flake ~/personal/nix-dotfiles#MacBook-Pro)
-nh os switch       # Framework
+nh os switch   # or: sudo nixos-rebuild switch --flake ~/personal/nix-dotfiles#framework
 ```
 
 ## Local, untracked files (TODO on every new machine)
@@ -47,8 +45,6 @@ new machine, work through this list:
       `hosts/framework/INSTALL.md`.
 - [ ] **gitflow skill state** (team label, commit scopes, tracked issues):
       copy `~/.local/state/gitflow/` from the old machine.
-- [ ] **Nix netrc** for private flake inputs: `~/.netrc` (its path is added to
-      `~/.config/nix/nix.conf` on activation).
 - [ ] Optional: **shell history**, `~/.local/share/atuin/history.db`.
 
 ## Leak guard

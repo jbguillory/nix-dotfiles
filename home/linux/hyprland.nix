@@ -1,4 +1,5 @@
-# Hyprland desktop, translated from home/aerospace/aerospace.toml so the
+# Hyprland desktop, translated from my old AeroSpace config (macOS; see git
+# history for home/aerospace/aerospace.toml) so the
 # same keys do the same things:
 #
 #   AeroSpace                       Hyprland

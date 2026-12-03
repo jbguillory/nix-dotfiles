@@ -1,5 +1,4 @@
-# Shared home-manager config for every machine (macOS and NixOS).
-# Platform-specific bits live in ./darwin.nix and ./linux/.
+# home-manager config. Desktop (Hyprland) and Claude Code live in ./linux/.
 { config, pkgs, lib, inputs, ... }:
 {
   imports = [
@@ -12,8 +11,7 @@
   # Install man pages for everything in home.packages (fzakaria/nix-home).
   home.extraOutputsToInstall = [ "man" ];
 
-  # nh: `nh darwin switch` (Mac) / `nh os switch` (Framework) show a package
-  # diff before switching. NH_FLAKE points at this repo, so no arguments needed.
+  # nh: `nh os switch` shows a package diff before switching. NH_FLAKE points at this repo, so no arguments needed.
   programs.nh = {
     enable = true;
     flake = "${config.home.homeDirectory}/personal/nix-dotfiles";
@@ -24,8 +22,7 @@
   xdg.configFile."nixpkgs/config.nix".text = "{ allowUnfree = true; }\n";
 
   home.username = "john.guillory";
-  home.homeDirectory =
-    if pkgs.stdenv.isDarwin then "/Users/${config.home.username}" else "/home/${config.home.username}";
+  home.homeDirectory = "/home/${config.home.username}";
   home.stateVersion = "23.05";
   home.packages = [];
 
@@ -47,11 +44,6 @@
     };
   };
 
-  home.activation.nixConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    if ! grep -q "netrc-file" ~/.config/nix/nix.conf 2>/dev/null; then
-      echo "netrc-file = ${config.home.homeDirectory}/.netrc" >> ~/.config/nix/nix.conf
-    fi
-  '';
   home.activation.createAwsDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
     mkdir -p ~/.aws
   '';

@@ -1,4 +1,4 @@
-# Git extras on both machines (from fzakaria/nix-home's git.nix).
+# Git extras (from fzakaria/nix-home's git.nix).
 #
 # The shared ~/.gitconfig (home/git/.gitconfig) still holds identity, signing
 # and aliases; home-manager writes these to ~/.config/git/config, which git
@@ -8,9 +8,8 @@
   programs.git = {
     enable = true;
     settings.merge.conflictStyle = "zdiff3"; # show the common ancestor in conflicts
-    # Don't pin gpg.program to Nix's gnupg: git uses whichever `gpg` is on
-    # PATH (Homebrew's on the Mac, the system one on NixOS), matching the
-    # agent that holds the signing key.
+    # Don't pin gpg.program to a separate Nix gnupg: git uses the system `gpg`
+    # (programs.gnupg.agent in hosts/framework), matching the running agent.
     signing.format = null;
   };
 

@@ -1,9 +1,8 @@
-# CLI tools as Nix packages: the Mac's Homebrew `brews` list plus the Mac's
-# nix systemPackages. Used on NixOS now; the Mac can switch to this list
-# later and drop the matching brews.
+# CLI tools. Carried over from the old Mac setup (Homebrew + nix-darwin).
 #
-# Left out on purpose (macOS-only or replaced by Nix): asdf, displayplacer,
-# screenresolution, kat (not in nixpkgs), twofctl (Mac only).
+# Left out on purpose: macOS-only tools (displayplacer, screenresolution),
+# asdf (Nix replaces it), kat (not in nixpkgs), and work-only CLIs from
+# private sources.
 #
 # Also left out: tools with no use in shell history (Feb-Dec 2026): acme-sh,
 # bitwarden-cli, clamav, fastfetch, glow, helmfile, jp2a, kustomize,

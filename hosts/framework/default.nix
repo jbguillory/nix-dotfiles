@@ -11,7 +11,6 @@
 # - Version pins: pin kubectl / helm / flux to the cluster versions with
 #   nixpkgs-multiverse (github:fzakaria/nixpkgs-multiverse), via its
 #   NixOS/home-manager module: `multiverse.pins.kubectl = "1.xx.y";`.
-#   Do the Mac at the same time (darwinModules.default).
 #
 # - Rewind VM (only on an AMD board): deterministic replay of flaky tests and
 #   builds, e.g. the Tetragon detection tests. Add github:fzakaria/rewindvm as
@@ -19,10 +18,9 @@
 #   = true; systemFeature = "amd"; };` (see his machines/nyx/configuration.nix).
 #   Adds rewindvm.cachix.org as a trusted binary cache; decide if that's OK.
 #
-# - Remote builds: let the Mac send x86_64-linux builds to this machine over
-#   SSH (nix.buildMachines on the Mac, an SSH key + trusted-users here), so the
-#   Mac can build, not just evaluate, this config. His users/fmzakari/remote.nix
-#   shows the pattern.
+# - Remote builds: offload big builds to another machine over SSH
+#   (nix.buildMachines + an SSH key + trusted-users on the builder) if one
+#   becomes available. His users/fmzakari/remote.nix shows the pattern.
 {
   imports = [
     ./hardware-configuration.nix

@@ -15,7 +15,7 @@
   home.packages =
     (import ../cli-packages.nix pkgs)
     ++ (with pkgs; [
-      # GUI apps (the Mac's Homebrew casks)
+      # GUI apps
       kitty
       google-chrome
       brave

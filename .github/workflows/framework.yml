@@ -1,11 +1,10 @@
 # Check that the Framework (NixOS) config evaluates on real x86_64-linux.
 #
-# The Mac can't fully evaluate it: lazyvim uses import-from-derivation, which
-# needs a Linux builder. This runs the full evaluation plus a dry-run build
+# A non-Linux machine can't fully evaluate it: lazyvim uses
+# import-from-derivation, which needs a Linux builder. This runs the full
+# evaluation plus a dry-run build
 # (resolves every derivation, builds nothing). A real build is too big for
 # GitHub's free runners (fzakaria hit the disk limit; his CI is self-hosted).
-#
-# The Mac config isn't checked here: it needs the private 2fctl GitLab input.
 name: framework
 
 on:
