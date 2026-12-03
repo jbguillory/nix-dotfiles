@@ -4,3 +4,4 @@ raycast
 fzf
 history.txt
 *.backup
+.claude/settings.local.json
