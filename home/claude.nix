@@ -9,14 +9,24 @@
 # servers, and a global CLAUDE.md that teaches Claude how NixOS differs.
 # On macOS the binary stays the Homebrew cask, and home-manager's LSP support
 # needs a Nix-installed binary, so those parts are off there.
-{ lib, pkgs, ... }:
+{ lib, pkgs, inputs, ... }:
 let
   isLinux = pkgs.stdenv.isLinux;
+
+  # From numtide/llm-agents.nix: current within a day (update with
+  # `nix flake update llm-agents`). Its wrapper disables the self-updater and
+  # puts bubblewrap + socat on PATH for Claude Code's Linux sandbox.
+  # disableTelemetry also sets CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC, which
+  # breaks `claude remote-control`; flip it to false if you want that.
+  claudeCode =
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code.override {
+      disableTelemetry = true;
+    };
 in
 {
   programs.claude-code = {
     enable = true;
-    package = if isLinux then pkgs.claude-code else null;
+    package = if isLinux then claudeCode else null;
 
     skills.gitflow = ./claude/skills/gitflow;
 

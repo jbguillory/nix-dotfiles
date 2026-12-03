@@ -35,6 +35,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Claude Code (and other agents), updated daily; nixpkgs lags weeks behind.
+    # Used on the Framework only. Their binary cache is deliberately NOT
+    # configured: claude-code is a hash-pinned download of Anthropic's own
+    # binary, so there is nothing to compile.
+    # nixpkgs is deliberately NOT followed: llm-agents tracks a newer
+    # nixpkgs-unstable than our pin (following broke on zig_0_17), and its
+    # README only supports the nixpkgs it pins in CI.
+    llm-agents.url = "github:numtide/llm-agents.nix";
+
     # NixOS / Framework laptop
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
