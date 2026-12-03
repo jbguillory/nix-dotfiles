@@ -18,7 +18,6 @@ alias pps="pulumi stack select"
 alias gpsup='git push --set-upstream origin $(git rev-parse --abbrev-ref HEAD)'
 alias gf='git commit --fixup=head'
 alias c='code .'
-alias azlist='az aks list'
 complete -o default -F __start_kubectl 0x7c73
 
 # Zsh config shortcuts
