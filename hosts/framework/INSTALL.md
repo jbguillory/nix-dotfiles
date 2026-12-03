@@ -15,7 +15,7 @@ BIOS for now. Connect to Wi-Fi with `nmtui`.
 
 ```sh
 git clone https://github.com/jbguillory/nix-dotfiles ~/dots
-cd ~/dots && git switch framework-nixos
+cd ~/dots
 
 # Confirm the disk name matches disko.nix (usually nvme0n1).
 lsblk

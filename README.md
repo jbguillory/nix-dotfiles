@@ -1,8 +1,7 @@
 # nix-dotfiles
 
 One flake for my machines: nix-darwin + home-manager on the MacBook, and
-NixOS + home-manager on the Framework laptop (branch `framework-nixos` until
-it is merged).
+NixOS + home-manager on the Framework laptop.
 
 | Path | What |
 |---|---|

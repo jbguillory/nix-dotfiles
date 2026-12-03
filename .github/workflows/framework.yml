@@ -10,7 +10,7 @@ name: framework
 
 on:
   push:
-    branches: [main, framework-nixos]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
