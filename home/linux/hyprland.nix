@@ -33,6 +33,9 @@ in
     portalPackage = null;
     # UWSM (set in modules/nixos/hyprland.nix) manages the systemd session.
     systemd.enable = false;
+    # Hyprland now defaults to Lua config; `settings` below is written for the
+    # classic hyprlang format, so pin it rather than flip silently later.
+    configType = "hyprlang";
 
     settings = {
       "$mod" = "ALT";

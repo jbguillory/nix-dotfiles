@@ -1,10 +1,17 @@
 # NixOS-only home-manager config.
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   imports = [
     ./hyprland.nix
+    ./git.nix
     ../claude.nix
+    inputs.nix-index-database.homeModules.nix-index
   ];
+
+  # `, <cmd>` runs any nixpkgs tool without installing it; unknown commands
+  # print which package provides them. Database is prebuilt, no local indexing.
+  programs.nix-index-database.comma.enable = true;
+  programs.nix-index.enable = true;
 
   home.packages =
     (import ../cli-packages.nix pkgs)

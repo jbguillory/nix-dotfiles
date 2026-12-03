@@ -18,6 +18,7 @@
     # Full list: https://github.com/NixOS/nixos-hardware/tree/master/framework
     inputs.nixos-hardware.nixosModules.framework-13-7040-amd
     ../../modules/nixos/hyprland.nix
+    ../../modules/nixos/fprint-laptop-lid.nix
   ];
 
   networking.hostName = "framework";
@@ -52,6 +53,11 @@
     # Framework ships BIOS / firmware updates through LVFS.
     fwupd.enable = true;
     fprintd.enable = true;
+    # Turn the reader off while docked with the lid closed (modules/nixos/fprint-laptop-lid.nix).
+    disable-fingerprint-reader-on-laptop-lid.enable = true;
+    # Populate /bin and /usr/bin on demand, so scripts with `#!/bin/bash` or
+    # hardcoded /usr/bin/... paths (common in work repos) run on NixOS.
+    envfs.enable = true;
     # Lets suspend/hibernate and lid handling work as expected.
     logind.settings.Login.HandleLidSwitch = "suspend";
   };
@@ -68,6 +74,17 @@
 
   # Docker natively (no Docker Desktop VM).
   virtualisation.docker.enable = true;
+
+  # nh: `nh os switch` shows what changes (added/removed/upgraded packages)
+  # before switching. nh.clean stays off: it conflicts with nix.gc below.
+  programs.nh = {
+    enable = true;
+    flake = "/home/${username}/personal/nix-dotfiles";
+  };
+
+  # nix-index (home/linux) provides command-not-found from a prebuilt database;
+  # the NixOS default handler needs channels, which a flake setup doesn't have.
+  programs.command-not-found.enable = false;
 
   # Lets prebuilt, non-Nix binaries (vendor CLIs, some VS Code extensions) run.
   programs.nix-ld.enable = true;

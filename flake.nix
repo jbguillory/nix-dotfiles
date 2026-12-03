@@ -44,6 +44,13 @@
     # README only supports the nixpkgs it pins in CI.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # Prebuilt nix-index database: `, <cmd>` (comma) runs any nixpkgs tool
+    # without installing it, and command-not-found suggests the package.
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # NixOS / Framework laptop
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
