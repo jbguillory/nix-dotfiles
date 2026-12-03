@@ -33,3 +33,9 @@ jobs:
 
       - name: Dry-run build
         run: nix build --dry-run .#nixosConfigurations.framework.config.system.build.toplevel
+
+      # Fail if a flake input adds a second copy of nixpkgs (or any shared
+      # input) to flake.lock. llm-agents is exempt on purpose: it only
+      # supports its own pinned nixpkgs (see flake.nix).
+      - name: Duplicate inputs check
+        run: nix run github:fzakaria/nix-auto-follow/862934da03ba4d2167038c374a9ad7220cde2829 -- -c --ignore llm-agents flake.lock

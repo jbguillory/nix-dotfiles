@@ -5,6 +5,24 @@
 #   - disko.nix: disk device and swap size
 #   - system.stateVersion: set to the NixOS release you install from, then never change it
 { config, lib, pkgs, inputs, self, username, ... }:
+
+# TODO, once the laptop is here (ideas from fzakaria/nix-home):
+#
+# - Version pins: pin kubectl / helm / flux to the cluster versions with
+#   nixpkgs-multiverse (github:fzakaria/nixpkgs-multiverse), via its
+#   NixOS/home-manager module: `multiverse.pins.kubectl = "1.xx.y";`.
+#   Do the Mac at the same time (darwinModules.default).
+#
+# - Rewind VM (only on an AMD board): deterministic replay of flaky tests and
+#   builds, e.g. the Tetragon detection tests. Add github:fzakaria/rewindvm as
+#   an input and `programs.rewind = { enable = true; amdBranchCounterWorkaround
+#   = true; systemFeature = "amd"; };` (see his machines/nyx/configuration.nix).
+#   Adds rewindvm.cachix.org as a trusted binary cache; decide if that's OK.
+#
+# - Remote builds: let the Mac send x86_64-linux builds to this machine over
+#   SSH (nix.buildMachines on the Mac, an SSH key + trusted-users here), so the
+#   Mac can build, not just evaluate, this config. His users/fmzakari/remote.nix
+#   shows the pattern.
 {
   imports = [
     ./hardware-configuration.nix
@@ -81,13 +99,6 @@
 
   # Docker natively (no Docker Desktop VM).
   virtualisation.docker.enable = true;
-
-  # nh: `nh os switch` shows what changes (added/removed/upgraded packages)
-  # before switching. nh.clean stays off: it conflicts with nix.gc below.
-  programs.nh = {
-    enable = true;
-    flake = "/home/${username}/personal/nix-dotfiles";
-  };
 
   # nix-index (home/linux) provides command-not-found from a prebuilt database;
   # the NixOS default handler needs channels, which a flake setup doesn't have.

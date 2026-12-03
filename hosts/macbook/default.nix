@@ -91,6 +91,7 @@
       "eza"
       "fzf"
       "git"
+      "gnupg" # commit signing; was only installed as a dependency of poppler
       "glab"
       "jq"
       "k9s"

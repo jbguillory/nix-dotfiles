@@ -3,7 +3,6 @@
 {
   imports = [
     ./hyprland.nix
-    ./git.nix
     ../claude.nix
     inputs.nix-index-database.homeModules.nix-index
   ];

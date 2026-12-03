@@ -16,8 +16,8 @@ NixOS + home-manager on the Framework laptop.
 Apply changes:
 
 ```sh
-sudo darwin-rebuild switch --flake ~/personal/nix-dotfiles#MacBook-Pro   # Mac
-nh os switch                                                             # Framework
+nh darwin switch   # Mac (or: sudo darwin-rebuild switch --flake ~/personal/nix-dotfiles#MacBook-Pro)
+nh os switch       # Framework
 ```
 
 ## Local, untracked files (TODO on every new machine)

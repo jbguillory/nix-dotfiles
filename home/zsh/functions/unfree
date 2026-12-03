@@ -1,0 +1,14 @@
+# Run an unfree nixpkgs tool once without installing it, e.g. `unfree terraform plan`.
+# comma (`, <cmd>`) can't: its index only covers packages NixOS's build farm
+# builds, and it skips unfree ones. These aren't in the binary cache either,
+# so the first run compiles from source.
+unfree () {
+	if [ $# -eq 0 ]
+	then
+		echo "usage: unfree <package> [args...]   (runs the binary named like the package)" >&2
+		return 2
+	fi
+	local pkg="$1"
+	shift
+	NIXPKGS_ALLOW_UNFREE=1 nix shell --impure "nixpkgs#$pkg" -c "$pkg" "$@"
+}

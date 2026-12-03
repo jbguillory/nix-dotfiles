@@ -17,6 +17,7 @@
       url = "github:pfassina/lazyvim-nix";
       # Without this, lazyvim drags in its own (2025-07) copy of nixpkgs.
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
     };
     twofctl = {
       url = "git+https://code.il2.gamewarden.io/gamewarden/platform/2fctl.git?ref=refs/tags/0.5.2";
@@ -29,7 +30,11 @@
     gomod2nix = {
       url = "github:nix-community/gomod2nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
     };
+    # Shared by lazyvim and gomod2nix, so the lock holds one copy
+    # (CI checks this with nix-auto-follow).
+    flake-utils.url = "github:numtide/flake-utils";
     nur = {
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";

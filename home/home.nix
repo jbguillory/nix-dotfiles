@@ -6,7 +6,22 @@
     ./vscode/vscode.nix
     ./zsh/zsh.nix
     ./firefox/firefox.nix
+    ./git.nix
   ];
+
+  # Install man pages for everything in home.packages (fzakaria/nix-home).
+  home.extraOutputsToInstall = [ "man" ];
+
+  # nh: `nh darwin switch` (Mac) / `nh os switch` (Framework) show a package
+  # diff before switching. NH_FLAKE points at this repo, so no arguments needed.
+  programs.nh = {
+    enable = true;
+    flake = "${config.home.homeDirectory}/personal/nix-dotfiles";
+  };
+
+  # Lets the legacy `nix-shell -p <unfree pkg>` work. Flake commands ignore
+  # this file; for those use the `unfree` zsh function (home/zsh/functions).
+  xdg.configFile."nixpkgs/config.nix".text = "{ allowUnfree = true; }\n";
 
   home.username = "john.guillory";
   home.homeDirectory =

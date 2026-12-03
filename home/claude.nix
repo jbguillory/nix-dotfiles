@@ -93,6 +93,10 @@ in
         package name matters, use `nix shell nixpkgs#<pkg> -c <cmd>` or
         `nix run nixpkgs#<pkg> -- <args>`. For something permanent, tell me to
         add it to `home/cli-packages.nix` instead of installing it.
+      - Unfree tools (terraform, vault, ...) are not in comma's index and are
+        blocked by plain `nix shell`. Use `unfree <pkg> [args]` (a zsh function:
+        `NIXPKGS_ALLOW_UNFREE=1 nix shell --impure nixpkgs#<pkg>`); the first run
+        compiles from source, so mention that before starting it.
       - In a project repo, prefer its `flake.nix` dev shell (`nix develop`, or
         direnv if there is an `.envrc`) over global tools.
       - Downloaded prebuilt binaries often fail (no `/lib/ld-linux*`).
