@@ -6,6 +6,7 @@
     ./vscode/vscode.nix
     ./zsh/zsh.nix
     ./firefox/firefox.nix
+    ./claude.nix
   ];
 
   home.username = "john.guillory";

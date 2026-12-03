@@ -47,7 +47,10 @@ At the login screen, pick the Hyprland session. GNOME is there as a fallback.
 
 1. `hyprctl configerrors`: fix any option that changed name in a newer Hyprland.
 2. Test screen sharing in Slack and Meet, and docking to an external monitor.
-3. Rebuild from now on with
+3. Copy the work-only gitflow data from the Mac. It holds the team label,
+   commit-scope rule and tracked issues, and is deliberately not in this repo:
+   `scp -r <mac>:.local/state/gitflow ~/.local/state/`
+4. Rebuild from now on with
    `sudo nixos-rebuild switch --flake ~/personal/nix-dotfiles#framework`.
 
 ## Secure Boot, then TPM unlock (do these in order)
