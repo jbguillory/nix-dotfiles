@@ -21,10 +21,6 @@
       google-chrome
       brave
       slack
-      spotify
       discord
-      obsidian
-      bitwarden-desktop
-      libreoffice
     ]);
 }

@@ -6,7 +6,7 @@
 # screenresolution, kat (not in nixpkgs), twofctl (Mac only).
 #
 # Also left out: tools with no use in shell history (Feb-Dec 2026): acme-sh,
-# bitwarden-cli, clamav, dive, fastfetch, glow, helmfile, jp2a, kustomize,
+# bitwarden-cli, clamav, fastfetch, glow, helmfile, jp2a, kustomize,
 # mpv, nnn, nodejs, nushell, pastel, pmtiles, poppler-utils, spotify-player,
 # sshs, talhelper, talosctl, tmux, tmuxinator, trash-cli, trivy, unbound,
 # vault, wget, yara. Run any of them on demand with comma: `, <cmd>`.
@@ -44,6 +44,7 @@ with pkgs;
 
   # kubernetes
   crane
+  dive # used by the k9s image plugin (home/k9s/plugins.yaml)
   fluxcd
   hubble
   k9s
