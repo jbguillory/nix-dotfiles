@@ -1,5 +1,5 @@
 {
-  description = "My Darwin system flake";
+  description = "My Darwin + NixOS system flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -15,13 +15,34 @@
     };
     lazyvim = {
       url = "github:pfassina/lazyvim-nix";
+      # Without this, lazyvim drags in its own (2025-07) copy of nixpkgs.
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     twofctl = {
       url = "git+https://code.il2.gamewarden.io/gamewarden/platform/2fctl.git?ref=refs/tags/0.5.2";
+      # Without this, 2fctl is built with a 2024-08 nixpkgs (and that era's Go stdlib).
+      inputs.nixpkgs.follows = "nixpkgs";
+      # 2fctl locks a 2024-08 gomod2nix that uses darwin.apple_sdk_11_0, which
+      # current nixpkgs removed; use a current gomod2nix instead.
+      inputs.gomod2nix.follows = "gomod2nix";
+    };
+    gomod2nix = {
+      url = "github:nix-community/gomod2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     nur = {
-    url = "github:nix-community/NUR";
-    inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # NixOS / Framework laptop
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -33,215 +54,63 @@
       nix-darwin,
       nixpkgs,
       home-manager,
-      nix-vscode-extensions,
       lazyvim,
+      ...
     }:
     let
-      programs.zsh.enable = true;
+      overlays = [
+        twofctl.overlays.default
+        # 2fctl's flake hardcodes version = "0.4.7"; label the build with the pinned tag
+        (final: prev: {
+          twofctl = prev.twofctl.overrideAttrs (old: rec {
+            version = "0.5.2";
+            ldflags = [ "-X code.il2.gamewarden.io/gamewarden/platform/2fctl/cmd.Version=${version}" ];
+          });
+        })
+      ];
 
-      configuration =
-        { pkgs, ... }:
-        {
-          environment.systemPackages = with pkgs; [
-            direnv
-            zoxide
-            sshs
-            glow
-            nushell
-            carapace
-            obsidian
-            google-chrome
-            brave
-            direnv
-            go
-            python3
-            age
-            dive
-            nodejs
-            sops
-            talosctl
-            talhelper
-            terraform
-            trivy
-            sketchybar
-            awscli2
-            go-task
-            pkgs.twofctl
-            kubectx
-            kubelogin-oidc
-          ];
-          nix.settings.experimental-features = "nix-command flakes";
-          programs.zsh.enable = true;
-          system.configurationRevision = self.rev or self.dirtyRev or null;
-          system.stateVersion = 4;
-          nixpkgs.hostPlatform = "aarch64-darwin";
-          users.users."john.guillory".home = "/Users/john.guillory";
-          home-manager.backupFileExtension = "backup";
-          ids.gids.nixbld = 350;
-          system.primaryUser = "john.guillory";
-          nixpkgs.config.allowUnfree = true;
-
-          system.defaults = {
-            dock.autohide = true;
-            dock.mru-spaces = false;
-            finder.AppleShowAllExtensions = true;
-            finder.FXPreferredViewStyle = "clmv";
-            dock.persistent-apps = [
-              "/System/Applications/Launchpad.app"
-              "/Applications/Spotify.app"
-              "/Applications/Slack.app"
-              "/Applications/Firefox.app"
-              "${pkgs.brave}/Applications/Brave Browser.app"
-              "${pkgs.google-chrome}/Applications/Google Chrome.app"
-              "/Applications/Gather.app"
-              "${pkgs.obsidian}/Applications/Obsidian.app"
-              "${pkgs.vscode}/Applications/Visual Studio Code.app"
-              "/Applications/kitty.app"
-              "/System/Applications/Mail.app"
-              "/System/Applications/Calendar.app"
-            ];
-            screencapture.location = "~/Pictures/screenshots";
-          };
-          system.activationScripts.postActivation.text = ''
-          /usr/bin/sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" \
-          "INSERT OR REPLACE INTO access VALUES('kTCCServiceAppleEvents','com.microsoft.VSCode',0,2,4,1,NULL,NULL,0,'UNUSED',NULL,0,1);" 2>/dev/null || true
-
-          # gke-gcloud-auth-plugin is a gcloud component, not a brew package; install it into the gcloud-cli cask
-          if [ -x /opt/homebrew/bin/gcloud ] && \
-             [ "$(sudo -u john.guillory /opt/homebrew/bin/gcloud components list --filter=id:gke-gcloud-auth-plugin --format='value(state.name)' 2>/dev/null)" != "Installed" ]; then
-            sudo -u john.guillory /opt/homebrew/bin/gcloud components install gke-gcloud-auth-plugin --quiet || true
-          fi
-          '';
-
-          homebrew = {
-            enable = true;
-            casks = [
-              "nikitabobko/tap/aerospace"
-              "firefox"
-              "bitwarden"
-              "docker"
-              "font-fira-code"
-              "font-fira-code-nerd-font"
-              "font-victor-mono-nerd-font"
-              "font-roboto-mono-nerd-font"
-              "gather"
-              "google-chrome"
-              "google-drive"
-              "kitty"
-              "slack"
-              "spotify"
-              "sf-symbols"
-              "appgate-sdp-client"
-              "adobe-acrobat-reader"
-              "visual-studio-code"
-              "claude-code"
-              "discord"
-              "nordlayer"
-              "windows-app"
-              "macropower/tap/kat"
-              "gcloud-cli"
-              "azure-cli" # moved from formula to cask upstream
-              "libreoffice"
-            ];
-            brews = [
-              "atuin"
-              "asdf"
-              "bat"
-              "bitwarden-cli"
-              "bash"
-              "curl"
-              "direnv"
-              "eza"
-              "fzf"
-              "git"
-              "glab"
-              "glow"
-              "jq"
-              "jp2a"
-              "k9s"
-              "mpv"
-              "fastfetch" # neofetch was removed from Homebrew
-              "nnn"
-              "pastel"
-              "poppler"
-              "ripgrep"
-              "spotify_player"
-              "starship"
-              "tmux"
-              "tmuxinator"
-              "trash-cli"
-              "zsh"
-              "helm"
-              "helmfile"
-              "fluxcd/tap/flux"
-              "krew"
-              "displayplacer"
-              "kubernetes-cli"
-              "clamav"
-              "yara"
-              "pmtiles"
-              "screenresolution"
-              "azure/kubelogin/kubelogin"
-              "pulumi"
-              "python"
-              "wget"
-              "kustomize"
-              "hashicorp/tap/vault"
-              "velero"
-              "earthly/earthly/earthly"
-              "acme.sh"
-              "azcopy"
-              "crane"
-              "go"
-              "hubble"
-              "unbound"
-              "yq"
-            ];
-            taps = [
-              "nikitabobko/tap"
-              "koekeishiya/formulae"
-              "smudge/smudge"
-              "FelixKratz/formulae"
-              "hashicorp/tap"
-              "fluxcd/tap"
-              "azure/kubelogin"
-              { name = "earthly/earthly"; clone_target = "https://github.com/earthly/homebrew-earthly"; }
-              { name = "macropower/tap"; clone_target = "https://github.com/macropower/homebrew-tap"; }
-            ];
-            onActivation.cleanup = "uninstall";
-            onActivation.autoUpdate = true;
-            onActivation.upgrade = true;
-          };
-        };
+      # home-manager wiring shared by both hosts; only the user and the
+      # platform-specific home module differ.
+      homeManagerFor = { user, homeModules }: {
+        home-manager.useGlobalPkgs = true;
+        home-manager.useUserPackages = true;
+        home-manager.backupFileExtension = "backup";
+        home-manager.users.${user} = { imports = [ ./home/home.nix ] ++ homeModules; };
+        home-manager.sharedModules = [ lazyvim.homeManagerModules.default ];
+        home-manager.extraSpecialArgs = { inherit inputs nur; };
+      };
     in
     {
       darwinConfigurations."MacBook-Pro" = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
+        specialArgs = { inherit self inputs; };
         pkgs = import nixpkgs {
           system = "aarch64-darwin";
           config.allowUnfree = true;
-          overlays = [
-            twofctl.overlays.default
-            # 2fctl's flake hardcodes version = "0.4.7"; label the build with the pinned tag
-            (final: prev: {
-              twofctl = prev.twofctl.overrideAttrs (old: rec {
-                version = "0.5.2";
-                ldflags = [ "-X code.il2.gamewarden.io/gamewarden/platform/2fctl/cmd.Version=${version}" ];
-              });
-            })
-          ];
+          inherit overlays;
         };
         modules = [
-          configuration
+          ./hosts/macbook
           home-manager.darwinModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users."john.guillory" = import ./home/home.nix;
-            home-manager.sharedModules = [ lazyvim.homeManagerModules.default ];
-            home-manager.extraSpecialArgs = { inherit inputs nur; };
-            nix.enable = false;
-          }
+          (homeManagerFor {
+            user = "john.guillory";
+            homeModules = [ ./home/darwin.nix ];
+          })
+          { nix.enable = false; }
+        ];
+      };
+
+      nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit self inputs; username = "john.guillory"; };
+        # No 2fctl overlay here: 2fctl is Mac-only, so the Framework never
+        # touches the private GitLab input.
+        modules = [
+          ./hosts/framework
+          home-manager.nixosModules.home-manager
+          (homeManagerFor {
+            user = "john.guillory";
+            homeModules = [ ./home/linux ];
+          })
         ];
       };
 

@@ -8,4 +8,4 @@
 [include]
   path = ~/.gitconfig.local
 [includeIf "gitdir:~/workspace/"]
-  path = /Users/john.guillory/workspace/.gitconfig-2F
+  path = ~/workspace/.gitconfig-2F

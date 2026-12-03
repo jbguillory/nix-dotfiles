@@ -22,7 +22,7 @@ fi
 export CDPATH=$HOME:$HOME/Projects:$HOME/Documents
 
 export EDITOR="nvim"
-export BROWSER='/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --args --profile-directory="Profile 1"'
+[[ "$OSTYPE" == darwin* ]] && export BROWSER='/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --args --profile-directory="Profile 1"'
 export MANPAGER="nvim +Man!"
 export PAGER=bat
 export LESSHISTFILE="$XDG_DATA_HOME/lesshst"
