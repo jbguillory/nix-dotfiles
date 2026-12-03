@@ -2,6 +2,9 @@
   excludesfile = ~/.gitignore
   commitTemplate = ~/.gitmessage
 
+[pull]
+  rebase = true
+
 [include]
   path = ~/.gitconfig.local
 [includeIf "gitdir:~/workspace/"]

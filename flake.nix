@@ -17,7 +17,7 @@
       url = "github:pfassina/lazyvim-nix";
     };
     twofctl = {
-      url = "git+https://code.il2.gamewarden.io/gamewarden/platform/2fctl.git";
+      url = "git+https://code.il2.gamewarden.io/gamewarden/platform/2fctl.git?ref=refs/tags/0.5.2";
     };
     nur = {
     url = "github:nix-community/NUR";
@@ -68,6 +68,7 @@
             go-task
             pkgs.twofctl
             kubectx
+            kubelogin-oidc
           ];
           nix.settings.experimental-features = "nix-command flakes";
           programs.zsh.enable = true;
@@ -104,6 +105,12 @@
           system.activationScripts.postActivation.text = ''
           /usr/bin/sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" \
           "INSERT OR REPLACE INTO access VALUES('kTCCServiceAppleEvents','com.microsoft.VSCode',0,2,4,1,NULL,NULL,0,'UNUSED',NULL,0,1);" 2>/dev/null || true
+
+          # gke-gcloud-auth-plugin is a gcloud component, not a brew package; install it into the gcloud-cli cask
+          if [ -x /opt/homebrew/bin/gcloud ] && \
+             [ "$(sudo -u john.guillory /opt/homebrew/bin/gcloud components list --filter=id:gke-gcloud-auth-plugin --format='value(state.name)' 2>/dev/null)" != "Installed" ]; then
+            sudo -u john.guillory /opt/homebrew/bin/gcloud components install gke-gcloud-auth-plugin --quiet || true
+          fi
           '';
 
           homebrew = {
@@ -128,6 +135,13 @@
               "adobe-acrobat-reader"
               "visual-studio-code"
               "claude-code"
+              "discord"
+              "nordlayer"
+              "windows-app"
+              "macropower/tap/kat"
+              "gcloud-cli"
+              "azure-cli" # moved from formula to cask upstream
+              "libreoffice"
             ];
             brews = [
               "atuin"
@@ -146,7 +160,7 @@
               "jp2a"
               "k9s"
               "mpv"
-              "neofetch"
+              "fastfetch" # neofetch was removed from Homebrew
               "nnn"
               "pastel"
               "poppler"
@@ -163,12 +177,25 @@
               "krew"
               "displayplacer"
               "kubernetes-cli"
-              "kubelogin"
+              "clamav"
+              "yara"
+              "pmtiles"
+              "screenresolution"
+              "azure/kubelogin/kubelogin"
               "pulumi"
               "python"
               "wget"
               "kustomize"
               "hashicorp/tap/vault"
+              "velero"
+              "earthly/earthly/earthly"
+              "acme.sh"
+              "azcopy"
+              "crane"
+              "go"
+              "hubble"
+              "unbound"
+              "yq"
             ];
             taps = [
               "nikitabobko/tap"
@@ -177,6 +204,9 @@
               "FelixKratz/formulae"
               "hashicorp/tap"
               "fluxcd/tap"
+              "azure/kubelogin"
+              { name = "earthly/earthly"; clone_target = "https://github.com/earthly/homebrew-earthly"; }
+              { name = "macropower/tap"; clone_target = "https://github.com/macropower/homebrew-tap"; }
             ];
             onActivation.cleanup = "uninstall";
             onActivation.autoUpdate = true;
@@ -190,7 +220,16 @@
         pkgs = import nixpkgs {
           system = "aarch64-darwin";
           config.allowUnfree = true;
-          overlays = [ twofctl.overlays.default ];
+          overlays = [
+            twofctl.overlays.default
+            # 2fctl's flake hardcodes version = "0.4.7"; label the build with the pinned tag
+            (final: prev: {
+              twofctl = prev.twofctl.overrideAttrs (old: rec {
+                version = "0.5.2";
+                ldflags = [ "-X code.il2.gamewarden.io/gamewarden/platform/2fctl/cmd.Version=${version}" ];
+              });
+            })
+          ];
         };
         modules = [
           configuration

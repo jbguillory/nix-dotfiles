@@ -1,0 +1,7 @@
+azlist () {
+        az aks list --query "[].{name:name, resourceGroup:resourceGroup}" -o json | jq -r '.[] | "\(.name) \(.resourceGroup)"' | while read -r cluster resourceGroup
+        do
+                echo "Updating kubeconfig for cluster: $cluster in resource group: $resourceGroup"
+                az aks get-credentials --name "$cluster" --resource-group "$resourceGroup" --overwrite-existing
+        done
+}

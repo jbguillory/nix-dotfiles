@@ -6,7 +6,9 @@ alias vim='nvim'
 alias k='kubectl'
 alias creds='source ~/.config/2fctl/credentials.sh'
 alias acreds='source ~/.config/2fctl/azCredentials.sh'
+alias az-creds='source ~/.config/2fctl/azCredentials.sh'
 alias gcreds='source ~/.config/2fctl/gcpCredentials.sh'
+alias gcp-creds='source ~/.config/2fctl/gcpCredentials.sh'
 alias rb='sudo darwin-rebuild switch --flake .'
 alias gp="git push"
 alias gl="git pull"
@@ -16,6 +18,7 @@ alias pps="pulumi stack select"
 alias gpsup='git push --set-upstream origin $(git rev-parse --abbrev-ref HEAD)'
 alias gf='git commit --fixup=head'
 alias c='code .'
+alias azlist='az aks list'
 complete -o default -F __start_kubectl 0x7c73
 
 # Zsh config shortcuts

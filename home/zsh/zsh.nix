@@ -9,9 +9,12 @@
       export XDG_CACHE_HOME="$HOME/.cache"
       export XDG_BIN_HOME="$HOME/.local/bin"
       export GPG_TTY=$(tty)
+      export EDITOR=VIM
+      [ -f ~/.zshenv.local ] && source ~/.zshenv.local
     '';
     initContent = ''
       eval "$(/opt/homebrew/bin/brew shellenv)"
+      export PATH="$HOME/go/bin:$PATH" # keep Go tools (ProjectDiscovery httpx) ahead of Homebrew
       eval "$(zoxide init zsh)"
       # Navigation
       setopt AUTO_CD

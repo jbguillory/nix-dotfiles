@@ -60,6 +60,8 @@
   home.sessionPath = [
     "/run/current-system/sw/bin"
     "$HOME/.nix-profile/bin"
+    "$HOME/.local/bin"
+    "/opt/homebrew/share/google-cloud-sdk/bin" # gcloud components, e.g. gke-gcloud-auth-plugin
   ];
 
   programs.home-manager.enable = true;
