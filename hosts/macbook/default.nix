@@ -89,7 +89,6 @@
       "kitty"
       "slack"
       "spotify"
-      "sf-symbols"
       "appgate-sdp-client"
       "adobe-acrobat-reader"
       "visual-studio-code"
@@ -158,7 +157,6 @@
     ];
     taps = [
       "nikitabobko/tap"
-      "koekeishiya/formulae"
       "smudge/smudge"
       "hashicorp/tap"
       "fluxcd/tap"
