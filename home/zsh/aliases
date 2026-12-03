@@ -4,11 +4,6 @@ alias ll='ls -alh'
 alias vi='nvim'
 alias vim='nvim'
 alias k='kubectl'
-alias creds='source ~/.config/2fctl/credentials.sh'
-alias acreds='source ~/.config/2fctl/azCredentials.sh'
-alias az-creds='source ~/.config/2fctl/azCredentials.sh'
-alias gcreds='source ~/.config/2fctl/gcpCredentials.sh'
-alias gcp-creds='source ~/.config/2fctl/gcpCredentials.sh'
 alias rb='sudo darwin-rebuild switch --flake .'
 alias gp="git push"
 alias gl="git pull"
@@ -78,13 +73,6 @@ alias aws_clusters="aws eks list-clusters | jq -r '.[][]'"
 # Generic Helpers
 alias ext_ip="curl icanhazip.com/v4"
 
-# 2F Login helpers
-alias creds="source ~/.config/2fctl/credentials.sh"
-alias 2fku='2fctl kubeconfig update'
-alias 2flogin='2fctl login'
-alias 2frc='2fctl refresh com'
-alias 2frg='2fctl refresh gov'
-alias creds='source ~/.config/2fctl/credentials.sh'
 # restart gpg-agent and pcscd
 alias rsgpg="service pcscd restart && pkill gpg-agent"
 
