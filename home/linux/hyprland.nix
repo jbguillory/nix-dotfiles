@@ -128,7 +128,7 @@ in
     };
   };
 
-  # Top bar (the SketchyBar replacement).
+  # Top bar.
   programs.waybar = {
     enable = true;
     systemd.enable = true;

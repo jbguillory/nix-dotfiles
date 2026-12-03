@@ -3,7 +3,6 @@
 {
   home.file = {
     ".config/aerospace".source = ./aerospace;
-    ".config/sketchybar".source = ./sketchybar;
   };
 
   home.activation.systemDarkMode = lib.hm.dag.entryAfter ["writeBoundary"] ''

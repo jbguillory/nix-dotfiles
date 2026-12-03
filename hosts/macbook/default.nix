@@ -23,7 +23,6 @@
     talhelper
     terraform
     trivy
-    sketchybar
     awscli2
     go-task
     pkgs.twofctl
@@ -161,7 +160,6 @@
       "nikitabobko/tap"
       "koekeishiya/formulae"
       "smudge/smudge"
-      "FelixKratz/formulae"
       "hashicorp/tap"
       "fluxcd/tap"
       "azure/kubelogin"
