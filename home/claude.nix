@@ -4,7 +4,9 @@
 #
 # - Claude Code from numtide/llm-agents.nix, telemetry off
 # - the generic gitflow skill from ./claude/skills
-# - LSP servers, and a global CLAUDE.md explaining how NixOS differs
+# - LSP servers, and a global CLAUDE.md explaining how NixOS differs, plus
+#   fzakaria's code/writing style rules (./claude/style.md)
+# - a status line with session cost and plan usage (ccusage)
 #
 # Work-specific gitflow data (team label, commit scopes, tracked issues) is
 # NOT in this repo; it lives in ~/.local/state/gitflow/. Copy it over from
@@ -16,15 +18,62 @@ let
   # puts bubblewrap + socat on PATH for Claude Code's Linux sandbox.
   # disableTelemetry also sets CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC, which
   # breaks `claude remote-control`; flip it to false if you want that.
-  claudeCode =
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code.override {
-      disableTelemetry = true;
+  llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  claudeCode = llmAgents.claude-code.override { disableTelemetry = true; };
+
+  # Status line: ccusage's line (model, session/day cost, burn rate) plus the
+  # subscription usage Claude Code passes on stdin (rate_limits.five_hour /
+  # seven_day, Pro/Max only, filled after the first reply). ccusage runs
+  # --offline (its default) with bundled pricing, so nothing is fetched.
+  statusLine = pkgs.writeShellScript "claude-statusline" ''
+    input=$(cat)
+    line=$(printf '%s' "$input" | ${llmAgents.ccusage}/bin/ccusage statusline --offline)
+    plan=$(printf '%s' "$input" | ${pkgs.jq}/bin/jq -r '
+      [ (.rate_limits.five_hour.used_percentage | select(. != null) | "5h \(. | floor)%"),
+        (.rate_limits.seven_day.used_percentage | select(. != null) | "7d \(. | floor)%") ]
+      | join(" ")' 2>/dev/null)
+    if [ -n "$plan" ]; then
+      printf '%s | plan %s\n' "$line" "$plan"
+    else
+      printf '%s\n' "$line"
+    fi
+  '';
+
+  # Settings owned by Nix are passed with --settings rather than written to
+  # ~/.claude/settings.json: Claude Code saves /model and /config changes to
+  # that file, which a read-only store symlink would break. The --settings
+  # layer wins over the user file. (Same approach as fzakaria/nix-home.)
+  nixSettings = (pkgs.formats.json { }).generate "claude-code-nix-settings.json" {
+    statusLine = {
+      type = "command";
+      command = "${statusLine}";
     };
+  };
+
+  # Wrap claude so every launch adds --settings. `claude remote-control` (rc)
+  # rejects global flags before its verb, so it is passed through untouched.
+  claudeWrapped = pkgs.symlinkJoin {
+    name = "claude-code-${claudeCode.version}";
+    inherit (claudeCode) version;
+    paths = [ claudeCode ];
+    postBuild = ''
+      rm $out/bin/claude
+      cat > $out/bin/claude <<EOF
+      #! ${pkgs.bash}/bin/bash -e
+      case "\''${1:-}" in
+        rc | remote-control) exec -a "\$0" ${claudeCode}/bin/claude "\$@" ;;
+      esac
+      exec -a "\$0" ${claudeCode}/bin/claude --settings ${nixSettings} "\$@"
+      EOF
+      chmod +x $out/bin/claude
+    '';
+    inherit (claudeCode) meta;
+  };
 in
 {
   programs.claude-code = {
     enable = true;
-    package = claudeCode;
+    package = claudeWrapped;
 
     skills.gitflow = ./claude/skills/gitflow;
 
@@ -39,7 +88,9 @@ in
 
       - Do not install tools imperatively (`pip install`, `npm -g`,
         `go install` into a global path, `cargo install`, `curl | sh`).
-        For one-off use: `nix shell nixpkgs#<pkg> -c <cmd>` or
+        For one-off use prefer comma: `, <cmd> <args>` runs any nixpkgs
+        command without installing it (it finds the package itself). If the
+        package name matters, use `nix shell nixpkgs#<pkg> -c <cmd>` or
         `nix run nixpkgs#<pkg> -- <args>`. For something permanent, tell me to
         add it to `home/cli-packages.nix` instead of installing it.
       - In a project repo, prefer its `flake.nix` dev shell (`nix develop`, or
@@ -52,7 +103,8 @@ in
         `nix build ~/personal/nix-dotfiles#nixosConfigurations.framework.config.system.build.toplevel`.
         Apply with `sudo nixos-rebuild switch --flake ~/personal/nix-dotfiles#framework`,
         but ask me before switching.
-    '';
+
+    '' + builtins.readFile ./claude/style.md;
 
     # Language servers Claude can use for go-to-definition, references and
     # diagnostics. Referenced by store path so they work regardless of PATH.
