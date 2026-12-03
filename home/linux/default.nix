@@ -1,7 +1,10 @@
 # NixOS-only home-manager config.
 { pkgs, ... }:
 {
-  imports = [ ./hyprland.nix ];
+  imports = [
+    ./hyprland.nix
+    ../claude.nix
+  ];
 
   home.packages =
     (import ../cli-packages.nix pkgs)

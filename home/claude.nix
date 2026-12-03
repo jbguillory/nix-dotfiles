@@ -1,18 +1,16 @@
-# Claude Code, managed by home-manager (pattern borrowed from fzakaria/nix-home).
+# Claude Code on the Framework (NixOS), managed by home-manager. Pattern
+# borrowed from fzakaria/nix-home. Imported from home/linux only; the Mac's
+# Claude Code setup is left alone.
 #
-# Both machines: the generic gitflow skill from ./claude/skills.
-# Work-specific gitflow data (team label, commit scopes, team members, tracked
-# issues) is NOT in this repo; it lives in ~/.local/state/gitflow/ on work
-# machines. Copy that directory over when setting up a new work machine.
+# - Claude Code from numtide/llm-agents.nix, telemetry off
+# - the generic gitflow skill from ./claude/skills
+# - LSP servers, and a global CLAUDE.md explaining how NixOS differs
 #
-# Linux only: Claude Code itself from nixpkgs (no Homebrew cask there), LSP
-# servers, and a global CLAUDE.md that teaches Claude how NixOS differs.
-# On macOS the binary stays the Homebrew cask, and home-manager's LSP support
-# needs a Nix-installed binary, so those parts are off there.
-{ lib, pkgs, inputs, ... }:
+# Work-specific gitflow data (team label, commit scopes, tracked issues) is
+# NOT in this repo; it lives in ~/.local/state/gitflow/. Copy it over from
+# the Mac when setting up (see hosts/framework/INSTALL.md).
+{ pkgs, inputs, ... }:
 let
-  isLinux = pkgs.stdenv.isLinux;
-
   # From numtide/llm-agents.nix: current within a day (update with
   # `nix flake update llm-agents`). Its wrapper disables the self-updater and
   # puts bubblewrap + socat on PATH for Claude Code's Linux sandbox.
@@ -26,14 +24,14 @@ in
 {
   programs.claude-code = {
     enable = true;
-    package = if isLinux then claudeCode else null;
+    package = claudeCode;
 
     skills.gitflow = ./claude/skills/gitflow;
 
     # Leave `settings` unset so ~/.claude/settings.json stays writable:
     # Claude Code saves /model and /config changes there.
 
-    context = lib.mkIf isLinux ''
+    context = ''
       # Host: framework (NixOS)
 
       This machine runs NixOS with a flake-based config at
@@ -58,7 +56,7 @@ in
 
     # Language servers Claude can use for go-to-definition, references and
     # diagnostics. Referenced by store path so they work regardless of PATH.
-    lspServers = lib.mkIf isLinux {
+    lspServers = {
       gopls = {
         command = "${pkgs.gopls}/bin/gopls";
         args = [ "serve" ];
