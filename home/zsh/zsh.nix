@@ -10,7 +10,6 @@
       export XDG_BIN_HOME="$HOME/.local/bin"
       export GPG_TTY=$(tty)
       export EDITOR=VIM
-      [ -f ~/.zshenv.local ] && source ~/.zshenv.local
     '';
     initContent = ''
       eval "$(/opt/homebrew/bin/brew shellenv)"

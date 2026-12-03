@@ -1,6 +1,0 @@
-[user]
-  name = Blair Guillory
-  email = <work-email>
-  signingkey =  C00E938D5B26C850
-[commit]
-  gpgsign = true

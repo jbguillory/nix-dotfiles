@@ -43,8 +43,11 @@ export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 export GOPATH="$HOME/go"
 export GOBIN="$GOPATH/bin"
 export PATH="$GOPATH/bin:$PATH"
-export GOPRIVATE="code.il2.gamewarden.io/gamewarden/platform/gravity"
-export GONOSUMDB="code.il2.gamewarden.io"
 
 # Needed to use gpg key for signing commits
 export GPG_TTY=$(tty)
+
+# Machine-local environment (work settings etc.), kept out of this public repo.
+# Every ~/.zshenv.d/*.zsh is sourced if present; (N) = no error if none exist.
+for _f in ~/.zshenv.d/*.zsh(N); do source "$_f"; done
+unset _f
