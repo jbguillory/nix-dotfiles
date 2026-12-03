@@ -72,6 +72,13 @@
   };
   programs.zsh.enable = true;
 
+  # GPG for signed commits (work repos set gpgsign = true). The agent caches
+  # the passphrase; pinentry-gnome3 prompts in a small window under Hyprland.
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-gnome3;
+  };
+
   # Docker natively (no Docker Desktop VM).
   virtualisation.docker.enable = true;
 

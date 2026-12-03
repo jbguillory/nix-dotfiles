@@ -30,8 +30,6 @@ sudo nixos-generate-config --no-filesystems --show-hardware-config \
 git add -A
 
 sudo nixos-install --flake .#framework
-# If this fails fetching code.il2.gamewarden.io (2fctl, used only by the Mac config),
-# put a GitLab token in /root/.netrc and re-run with: --option netrc-file /root/.netrc
 sudo nixos-enter --root /mnt -c 'passwd john.guillory'
 
 # Keep the repo on the new system.
@@ -50,7 +48,12 @@ At the login screen, pick the Hyprland session. GNOME is there as a fallback.
 3. Copy the work-only gitflow data from the Mac. It holds the team label,
    commit-scope rule and tracked issues, and is deliberately not in this repo:
    `scp -r <mac>:.local/state/gitflow ~/.local/state/`
-4. Rebuild from now on with
+4. Move your GPG signing key (work repos sign every commit). On the Mac:
+   `gpg --export-secret-keys --armor <key-id> > key.asc`, copy it over
+   (not by email or chat), then on the Framework `gpg --import key.asc`,
+   `gpg --edit-key <key-id>` and `trust` it, and delete `key.asc` on both.
+5. Optional: copy your shell history, `~/.local/share/atuin/history.db`.
+6. Rebuild from now on with
    `sudo nixos-rebuild switch --flake ~/personal/nix-dotfiles#framework`.
 
 ## Secure Boot, then TPM unlock (do these in order)

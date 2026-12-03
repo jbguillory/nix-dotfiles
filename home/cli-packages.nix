@@ -4,6 +4,15 @@
 #
 # Left out on purpose (macOS-only or replaced by Nix): asdf, displayplacer,
 # screenresolution, kat (not in nixpkgs), twofctl (Mac only).
+#
+# Also left out: tools with no use in shell history (Feb-Dec 2026): acme-sh,
+# bitwarden-cli, clamav, dive, fastfetch, glow, helmfile, jp2a, kustomize,
+# mpv, nnn, nodejs, nushell, pastel, pmtiles, poppler-utils, spotify-player,
+# sshs, talhelper, talosctl, tmux, tmuxinator, trash-cli, trivy, unbound,
+# vault, wget, yara. Run any of them on demand with comma: `, <cmd>`.
+# Kept although never typed: bat (it is $PAGER), ripgrep (lazyvim and Claude
+# search with it), kubelogin/kubelogin-oidc (called by kubeconfigs), age (to
+# create sops keys).
 pkgs:
 with pkgs;
 [
@@ -13,25 +22,14 @@ with pkgs;
   bat
   carapace
   curl
+  lsof
+  openssl
   direnv
   eza
-  fastfetch
   fzf
-  glow
-  jp2a
   jq
-  mpv
-  nnn
-  nushell
-  pastel
-  poppler-utils
   ripgrep
-  sshs
   starship
-  tmux
-  tmuxinator
-  trash-cli
-  wget
   yq-go
   zoxide
   zsh
@@ -41,13 +39,11 @@ with pkgs;
   glab
   go
   go-task
-  nodejs
   python3
   earthly
 
   # kubernetes
   crane
-  dive
   fluxcd
   hubble
   k9s
@@ -57,10 +53,6 @@ with pkgs;
   kubelogin # Azure kubelogin
   kubelogin-oidc
   kubernetes-helm
-  helmfile
-  kustomize
-  talhelper
-  talosctl
   velero
 
   # cloud / infra
@@ -70,19 +62,9 @@ with pkgs;
   (google-cloud-sdk.withExtraComponents [ google-cloud-sdk.components.gke-gcloud-auth-plugin ])
   pulumi
   terraform
-  vault
 
   # security / secrets
   age
-  bitwarden-cli
-  clamav
   sops
-  trivy
-  yara
 
-  # misc
-  acme-sh
-  pmtiles
-  spotify-player
-  unbound
 ]
