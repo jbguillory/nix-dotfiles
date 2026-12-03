@@ -1,6 +1,5 @@
 [core]
   excludesfile = ~/.gitignore
-  commitTemplate = ~/.gitmessage
 
 [pull]
   rebase = true
