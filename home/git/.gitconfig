@@ -6,5 +6,7 @@
 
 [include]
   path = ~/.gitconfig.local
+# Work identity and signing for repos under ~/workspace/. The file is local
+# only (not in this public repo); see the README checklist.
 [includeIf "gitdir:~/workspace/"]
-  path = ~/workspace/.gitconfig-2F
+  path = ~/workspace/.gitconfig-work

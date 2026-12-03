@@ -37,8 +37,11 @@ new machine, work through this list:
 - [ ] **Work shell aliases** (account logins etc.):
       `~/.zsh_custom_aliases/*.zsh`, sourced by `home/zsh/aliases`. Copy from
       the old machine if needed.
-- [ ] **Shell env overrides**: `~/.zshenv.local` (sourced by zsh) for
-      anything machine-specific.
+- [ ] **Shell environment** (work Go module settings etc.): any
+      `~/.zshenv.d/*.zsh`, sourced by `home/zsh/.zshenv`. Copy from the old
+      machine.
+- [ ] **Work git identity and signing**: `~/workspace/.gitconfig-work`,
+      included for repos under `~/workspace/`. Copy from the old machine.
 - [ ] **Git overrides**: `~/.gitconfig.local` (included by `home/git/.gitconfig`).
 - [ ] **GPG signing key** (work repos sign every commit): export on the old
       machine, import and trust on the new one. Steps in
