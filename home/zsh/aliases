@@ -33,10 +33,6 @@ alias kdif="kitten diff"
 alias gcloc="git ls-files | xargs cloc"
 # git pull children of current directory with 5 subprocesses
 alias gpc="find . -mindepth 1 -maxdepth 1 -type d | xargs -P5 -I{} git -C {} pull"
-# git commit sign w/ gitmessage template
-alias gct="git commit --template ~/.gitmessage"
-alias gcat="git commit --all --template ~/.gitmessage"
-alias gcam="git commit --all --template ~/.gitmessage -m"
 alias gaa="git add -A"
 alias gfix="git commit --fixup=HEAD"
 
