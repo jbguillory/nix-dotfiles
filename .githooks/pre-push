@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Block a push whose new commits add sensitive lines (see scripts/leak-check).
+# Enabled per clone with:  git config core.hooksPath .githooks
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+status=0
+
+# git feeds one line per ref being pushed.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # Deleting a remote branch: nothing to check.
+  if [[ "$local_sha" =~ ^0+$ ]]; then
+    continue
+  fi
+
+  if [[ "$remote_sha" =~ ^0+$ ]]; then
+    # New remote branch: check commits that are not on any remote yet.
+    "$root/scripts/leak-check" "$local_sha" --not --remotes || status=1
+  else
+    "$root/scripts/leak-check" "$remote_sha..$local_sha" || status=1
+  fi
+done
+
+exit $status

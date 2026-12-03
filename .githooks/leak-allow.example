@@ -1,0 +1,13 @@
+# Template for ~/.config/git/leak-allow (LOCAL ONLY).
+#
+# One extended regex per line. Added lines matching any of these are NOT
+# blocked, even if they match a leak pattern. Use it for things that are in
+# the repo on purpose.
+#
+#   cp .githooks/leak-allow.example ~/.config/git/leak-allow
+
+# Your own work email, if you keep a work .gitconfig in the repo
+^home/git/\.gitconfig-[^:]*: +email = <you>@<your-company-domain>\.com$
+
+# A flake input that legitimately points at an internal Git server
+^flake\.nix: .*url = "git\+https://<internal-git-host>/
