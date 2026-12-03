@@ -43,6 +43,10 @@ At the login screen, pick the Hyprland session. GNOME is there as a fallback.
 
 ## After the first boot
 
+Work through the **Local, untracked files** checklist in the repo README
+(leak guard, work aliases, GPG key, gitflow state, ...). The steps below
+cover the Framework-specific parts.
+
 1. `hyprctl configerrors`: fix any option that changed name in a newer Hyprland.
 2. Test screen sharing in Slack and Meet, and docking to an external monitor.
 3. Copy the work-only gitflow data from the Mac. It holds the team label,
