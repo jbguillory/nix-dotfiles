@@ -11,6 +11,7 @@ nix-darwin MacBook config is in git history before its removal commit.)
 | `home/` | home-manager: `home.nix` (shell, git, editors), `linux/` (desktop, Claude Code) |
 | `home/claude*` | Claude Code config and skills |
 | `.githooks/`, `scripts/leak-check` | pre-push guard against publishing sensitive lines |
+| `docs/research/` | NixOS best-practices research (Dec 2026): report plus source notes; its "Next" and "Later" tiers are the follow-up backlog |
 
 Apply changes:
 
