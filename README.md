@@ -50,8 +50,9 @@ new machine, work through this list:
       key to GitHub/GitLab, rather than copying `~/.ssh` over.
 - [ ] **Cloud and cluster logins**: log in again rather than copying cached
       tokens (`aws sso login`, `az login`, `gcloud auth login`, `glab auth
-      login`, `gh auth login`). Copy only kubeconfigs that have no embedded
-      credentials.
+      login`, `gh auth login`, and `fj auth login` or `fj auth add-token` with
+      an access token for Forgejo). Copy only kubeconfigs that have no
+      embedded credentials.
 - [ ] Optional: **shell history**, `~/.local/share/atuin/history.db`.
 
 ## Leak guard

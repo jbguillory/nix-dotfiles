@@ -34,6 +34,7 @@ pkgs: with pkgs; [
   # dev
   git
   glab
+  forgejo-cli # `fj`, the Forgejo CLI (gh is programs.gh in git.nix)
   go
   go-task
   python3
