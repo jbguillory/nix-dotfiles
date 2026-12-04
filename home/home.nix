@@ -1,5 +1,11 @@
 # home-manager config. Desktop (Hyprland) and Claude Code live in ./linux/.
-{ config, pkgs, lib, inputs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 {
   imports = [
     ./vscode/vscode.nix
@@ -24,7 +30,7 @@
   home.username = "john.guillory";
   home.homeDirectory = "/home/${config.home.username}";
   home.stateVersion = "23.05";
-  home.packages = [];
+  home.packages = [ ];
 
   home.file = {
     ".config/zsh".source = ./zsh;
@@ -44,7 +50,7 @@
     };
   };
 
-  home.activation.createAwsDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+  home.activation.createAwsDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.aws
   '';
 

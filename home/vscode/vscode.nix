@@ -1,4 +1,9 @@
-{ pkgs, lib, inputs, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 let
   vscode-marketplace = inputs.nix-vscode-extensions.extensions.${pkgs.system}.vscode-marketplace;
 in
@@ -28,7 +33,7 @@ in
           "vs-kubernetes.kubectlVersioning" = "user-provided";
           "vs-kubernetes.outputFormat" = "yaml";
           "vs-kubernetes.kubeconfig" = "";
-          "vs-kubernetes.knownKubeconfigs" = [];
+          "vs-kubernetes.knownKubeconfigs" = [ ];
           "vs-kubernetes.autoCleanupOnDebugTerminate" = false;
           "vs-kubernetes.nodejs-autodetect-remote-root" = true;
           "vs-kubernetes.nodejs-remote-root" = "";

@@ -4,7 +4,12 @@
 #
 # The reader is the Goodix 27c6:609c on USB port 1-4 on the Framework 13.
 # If yours differs, find it with `lsusb -t` and adjust `usbPort` below.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.services.disable-fingerprint-reader-on-laptop-lid;
   usbPort = "1-4";
@@ -26,8 +31,7 @@ let
   '';
 in
 {
-  options.services.disable-fingerprint-reader-on-laptop-lid.enable =
-    lib.mkEnableOption "disabling the fingerprint reader when the laptop lid is closed while docked";
+  options.services.disable-fingerprint-reader-on-laptop-lid.enable = lib.mkEnableOption "disabling the fingerprint reader when the laptop lid is closed while docked";
 
   config = lib.mkIf cfg.enable {
     services.acpid = {
@@ -38,7 +42,10 @@ in
     systemd.services.fingerprint-laptop-lid = {
       description = "Disable fingerprint reader when laptop lid closes";
       serviceConfig.ExecStart = laptop-lid;
-      wantedBy = [ "multi-user.target" "suspend.target" ];
+      wantedBy = [
+        "multi-user.target"
+        "suspend.target"
+      ];
       after = [ "suspend.target" ];
     };
   };

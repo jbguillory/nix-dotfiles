@@ -63,7 +63,10 @@
     }:
     {
       nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit self inputs; username = "john.guillory"; };
+        specialArgs = {
+          inherit self inputs;
+          username = "john.guillory";
+        };
         modules = [
           ./hosts/framework
           home-manager.nixosModules.home-manager

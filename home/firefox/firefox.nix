@@ -1,6 +1,14 @@
-{ pkgs, inputs, nur, ... }:
+{
+  pkgs,
+  inputs,
+  nur,
+  ...
+}:
 let
-  nurPkgs = import nur { inherit pkgs; nurpkgs = pkgs; };
+  nurPkgs = import nur {
+    inherit pkgs;
+    nurpkgs = pkgs;
+  };
 in
 {
   programs.firefox = {

@@ -24,7 +24,12 @@
 # changed name in a newer Hyprland release.
 { pkgs, ... }:
 let
-  numbered = [ "1" "2" "3" "4" ];
+  numbered = [
+    "1"
+    "2"
+    "3"
+    "4"
+  ];
 in
 {
   wayland.windowManager.hyprland = {
@@ -72,40 +77,39 @@ in
         "name:A, monitor:eDP-1, on-created-empty:google-chrome-stable"
       ];
 
-      bind =
-        [
-          "$mod, V, workspace, name:V"
-          "$mod, C, workspace, name:C"
-          "$mod, A, workspace, name:A"
+      bind = [
+        "$mod, V, workspace, name:V"
+        "$mod, C, workspace, name:C"
+        "$mod, A, workspace, name:A"
 
-          "$mod, H, movefocus, l"
-          "$mod, J, movefocus, d"
-          "$mod, K, movefocus, u"
-          "$mod, L, movefocus, r"
-          "$mod SHIFT, H, movewindow, l"
-          "$mod SHIFT, J, movewindow, d"
-          "$mod SHIFT, K, movewindow, u"
-          "$mod SHIFT, L, movewindow, r"
+        "$mod, H, movefocus, l"
+        "$mod, J, movefocus, d"
+        "$mod, K, movefocus, u"
+        "$mod, L, movefocus, r"
+        "$mod SHIFT, H, movewindow, l"
+        "$mod SHIFT, J, movewindow, d"
+        "$mod SHIFT, K, movewindow, u"
+        "$mod SHIFT, L, movewindow, r"
 
-          "$mod, F, fullscreen, 0"
-          "$mod CTRL, F, togglefloating"
-          "$mod, slash, layoutmsg, togglesplit"
-          "$mod, comma, togglegroup"
-          "$mod, bracketright, changegroupactive, f"
-          "$mod, bracketleft, changegroupactive, b"
-          "$mod, Tab, workspace, previous"
+        "$mod, F, fullscreen, 0"
+        "$mod CTRL, F, togglefloating"
+        "$mod, slash, layoutmsg, togglesplit"
+        "$mod, comma, togglegroup"
+        "$mod, bracketright, changegroupactive, f"
+        "$mod, bracketleft, changegroupactive, b"
+        "$mod, Tab, workspace, previous"
 
-          "$mod, M, movetoworkspacesilent, special:minimized"
-          "$mod SHIFT, M, togglespecialworkspace, minimized"
+        "$mod, M, movetoworkspacesilent, special:minimized"
+        "$mod SHIFT, M, togglespecialworkspace, minimized"
 
-          "$mod, Return, exec, $terminal"
-          "$mod, space, exec, $menu"
-          "$mod, Q, killactive"
-          "SUPER, L, exec, loginctl lock-session"
-          ", Print, exec, grim -g \"$(slurp)\" - | wl-copy"
-        ]
-        ++ map (n: "$mod, ${n}, workspace, ${n}") numbered
-        ++ map (n: "$mod SHIFT, ${n}, movetoworkspace, ${n}") numbered;
+        "$mod, Return, exec, $terminal"
+        "$mod, space, exec, $menu"
+        "$mod, Q, killactive"
+        "SUPER, L, exec, loginctl lock-session"
+        ", Print, exec, grim -g \"$(slurp)\" - | wl-copy"
+      ]
+      ++ map (n: "$mod, ${n}, workspace, ${n}") numbered
+      ++ map (n: "$mod SHIFT, ${n}, movetoworkspace, ${n}") numbered;
 
       # Media / brightness keys (repeat while held, work on the lock screen).
       bindel = [
@@ -138,7 +142,13 @@ in
       position = "top";
       modules-left = [ "hyprland/workspaces" ];
       modules-center = [ "clock" ];
-      modules-right = [ "pulseaudio" "network" "bluetooth" "battery" "tray" ];
+      modules-right = [
+        "pulseaudio"
+        "network"
+        "bluetooth"
+        "battery"
+        "tray"
+      ];
       clock.format = "{:%a %b %d  %H:%M}";
       battery.format = "bat {capacity}%";
       network.format-wifi = "{essid}";
@@ -157,9 +167,19 @@ in
         after_sleep_cmd = "hyprctl dispatch dpms on";
       };
       listener = [
-        { timeout = 300; on-timeout = "loginctl lock-session"; }
-        { timeout = 330; on-timeout = "hyprctl dispatch dpms off"; on-resume = "hyprctl dispatch dpms on"; }
-        { timeout = 900; on-timeout = "systemctl suspend"; }
+        {
+          timeout = 300;
+          on-timeout = "loginctl lock-session";
+        }
+        {
+          timeout = 330;
+          on-timeout = "hyprctl dispatch dpms off";
+          on-resume = "hyprctl dispatch dpms on";
+        }
+        {
+          timeout = 900;
+          on-timeout = "systemctl suspend";
+        }
       ];
     };
   };

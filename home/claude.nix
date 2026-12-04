@@ -108,7 +108,8 @@ in
         Apply with `sudo nixos-rebuild switch --flake ~/personal/nix-dotfiles#framework`,
         but ask me before switching.
 
-    '' + builtins.readFile ./claude/style.md;
+    ''
+    + builtins.readFile ./claude/style.md;
 
     # Language servers Claude can use for go-to-definition, references and
     # diagnostics. Referenced by store path so they work regardless of PATH.

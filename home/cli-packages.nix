@@ -12,9 +12,7 @@
 # Kept although never typed: bat (it is $PAGER), ripgrep (lazyvim and Claude
 # search with it), kubelogin/kubelogin-oidc (called by kubeconfigs), age (to
 # create sops keys).
-pkgs:
-with pkgs;
-[
+pkgs: with pkgs; [
   # shell / general
   atuin
   bash

@@ -27,7 +27,10 @@
             settings = {
               allowDiscards = true;
               # Try the TPM first once it is enrolled (INSTALL.md); falls back to the passphrase.
-              crypttabExtraOpts = [ "tpm2-device=auto" "token-timeout=10" ];
+              crypttabExtraOpts = [
+                "tpm2-device=auto"
+                "token-timeout=10"
+              ];
             };
             content = {
               type = "btrfs";
@@ -35,15 +38,24 @@
               subvolumes = {
                 "/root" = {
                   mountpoint = "/";
-                  mountOptions = [ "compress=zstd" "noatime" ];
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
                 };
                 "/home" = {
                   mountpoint = "/home";
-                  mountOptions = [ "compress=zstd" "noatime" ];
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
                 };
                 "/nix" = {
                   mountpoint = "/nix";
-                  mountOptions = [ "compress=zstd" "noatime" ];
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
                 };
                 "/swap" = {
                   mountpoint = "/.swapvol";

@@ -4,7 +4,15 @@
 #   - the nixos-hardware module below must match your exact Framework model
 #   - disko.nix: disk device and swap size
 #   - system.stateVersion: set to the NixOS release you install from, then never change it
-{ config, lib, pkgs, inputs, self, username, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  self,
+  username,
+  ...
+}:
 
 # TODO, once the laptop is here (ideas from fzakaria/nix-home):
 #
@@ -81,7 +89,12 @@
   users.users.${username} = {
     isNormalUser = true;
     description = "John Guillory";
-    extraGroups = [ "wheel" "networkmanager" "docker" "video" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      "docker"
+      "video"
+    ];
     shell = pkgs.zsh;
     # No password in the repo: set it once during install with
     #   nixos-enter --root /mnt -c 'passwd john.guillory'
@@ -109,8 +122,14 @@
 
   nix = {
     settings = {
-      experimental-features = [ "nix-command" "flakes" ];
-      trusted-users = [ "root" username ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      trusted-users = [
+        "root"
+        username
+      ];
     };
     gc = {
       automatic = true;
