@@ -92,8 +92,17 @@ Boot first.
    - reboot and turn Secure Boot on.
 
    See https://github.com/nix-community/lanzaboote/blob/master/docs/QUICK_START.md
-2. **TPM unlock**, so the disk unlocks at boot without typing the passphrase:
+2. **TPM unlock with a PIN**, so the disk unlocks at boot with a short PIN
+   instead of the long passphrase:
    ```sh
-   sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p2
+   sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/nvme0n1p2
    ```
-   The passphrase keeps working as a fallback.
+   Don't enroll TPM without a PIN: with physical access, TPM-only unlock can be
+   bypassed in minutes by swapping in a fake LUKS header, whatever PCRs you
+   bind (https://oddlama.org/blog/bypassing-disk-encryption-with-tpm2-unlock/).
+   Binding only PCR 7 (Secure Boot state) keeps unlock working across BIOS
+   updates. The passphrase keeps working as a fallback.
+3. **Back up the recovery material** somewhere off the laptop (password
+   manager or an encrypted USB stick), never in this repo:
+   - the LUKS header: `sudo cryptsetup luksHeaderBackup /dev/nvme0n1p2 --header-backup-file luks-header.img`
+   - the Secure Boot keys: `/var/lib/sbctl`
