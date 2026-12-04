@@ -29,7 +29,9 @@
 
   home.username = "john.guillory";
   home.homeDirectory = "/home/${config.home.username}";
-  home.stateVersion = "23.05";
+  # Matches system.stateVersion: the Framework is a fresh install, so it
+  # starts on current home-manager defaults. Never change it after install.
+  home.stateVersion = "26.11";
   home.packages = [ ];
 
   home.file = {
