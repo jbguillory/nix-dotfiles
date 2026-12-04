@@ -7,12 +7,26 @@
 # - LSP servers, and a global CLAUDE.md explaining how NixOS differs, plus
 #   fzakaria's code/writing style rules (./claude/style.md)
 # - a status line with session cost and plan usage (ccusage)
+# - hooks that check Claude's own edits to this repo (./claude/hooks.nix), and
+#   a permission rule that asks before anything activates a new system
 #
 # Work-specific gitflow data (team label, commit scopes, tracked issues) is
 # NOT in this repo; it lives in ~/.local/state/gitflow/. Copy it over from
 # the Mac when setting up (see hosts/framework/INSTALL.md).
-{ pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 let
+  dotfiles = "${config.home.homeDirectory}/personal/nix-dotfiles";
+  hooks = import ./claude/hooks.nix {
+    inherit pkgs;
+    repo = dotfiles;
+    host = "framework";
+  };
+
   # From numtide/llm-agents.nix: current within a day (update with
   # `nix flake update llm-agents`). Its wrapper disables the self-updater and
   # puts bubblewrap + socat on PATH for Claude Code's Linux sandbox.
@@ -48,6 +62,45 @@ let
       type = "command";
       command = "${statusLine}";
     };
+
+    hooks = {
+      # Parse (and in this repo, nixfmt-check) every .nix file Claude edits.
+      PostToolUse = [
+        {
+          matcher = "Edit|MultiEdit|Write";
+          hooks = [
+            {
+              type = "command";
+              command = "${hooks.checkEdit}/bin/claude-nix-check-edit";
+              timeout = 30;
+            }
+          ];
+        }
+      ];
+      # Before Claude finishes, evaluate the system if this repo changed.
+      Stop = [
+        {
+          hooks = [
+            {
+              type = "command";
+              command = "${hooks.checkStop}/bin/claude-nix-check-stop";
+              timeout = 300;
+            }
+          ];
+        }
+      ];
+    };
+
+    # Anything that activates a new system (switch, boot, test) needs my
+    # approval, even in auto-accept mode. Validating stays free: `nix build`
+    # and `nix eval` don't match these. All of nixos-rebuild and `nh os` are
+    # covered, so flags placed before the verb can't slip past.
+    permissions.ask = [
+      "Bash(nixos-rebuild:*)"
+      "Bash(sudo nixos-rebuild:*)"
+      "Bash(nh os:*)"
+      "Bash(sudo nh os:*)"
+    ];
   };
 
   # Wrap claude so every launch adds --settings. `claude remote-control` (rc)
@@ -106,7 +159,11 @@ in
       - Validate config changes without switching:
         `nix build ~/personal/nix-dotfiles#nixosConfigurations.framework.config.system.build.toplevel`.
         Apply with `sudo nixos-rebuild switch --flake ~/personal/nix-dotfiles#framework`,
-        but ask me before switching.
+        but ask me before switching (a permission rule enforces this).
+      - Hooks check your work on `~/personal/nix-dotfiles`: every `.nix` edit is
+        parsed and nixfmt-checked, and before you finish, the whole system is
+        evaluated. When one reports an error, fix it; don't work around it.
+        Flakes only see files git tracks, so `git add` new `.nix` files.
 
     ''
     + builtins.readFile ./claude/style.md;

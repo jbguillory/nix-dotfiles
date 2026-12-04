@@ -27,6 +27,10 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
+      # Same nixfmt (the flake's nixpkgs) as Claude's edit hook (home/claude/hooks.nix).
+      - name: Format check
+        run: nix run --inputs-from . nixpkgs#nixfmt -- --check $(git ls-files '*.nix')
+
       - name: Evaluate
         run: nix eval --raw .#nixosConfigurations.framework.config.system.build.toplevel.drvPath
 
