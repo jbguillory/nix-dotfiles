@@ -23,6 +23,15 @@
     };
   };
 
+  # GitHub CLI. gitCredentialHelper (on by default) makes git use `gh auth
+  # git-credential` for https://github.com, so pushes reuse gh's login. The
+  # token itself is not managed here: run `gh auth login` once per machine
+  # (it lands in ~/.config/gh/hosts.yml; see the README checklist).
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "https";
+  };
+
   # `git absorb` turns staged fixes into fixup! commits aimed at the right
   # earlier commits, so `git rebase -i --autosquash` folds them in. Pairs with
   # the gitflow skill's fixup workflow. `git absorb --and-rebase` does both.
