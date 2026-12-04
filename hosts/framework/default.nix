@@ -61,8 +61,9 @@
     };
     # Newer kernels matter on Framework for suspend, power and the AMD GPU.
     kernelPackages = pkgs.linuxPackages_latest;
-    # systemd in the initrd is required for TPM2 LUKS unlock (see disko.nix / INSTALL.md).
-    initrd.systemd.enable = true;
+    # The initrd is systemd-based (the only kind since the scripted initrd was
+    # removed in late 2026), which TPM2 LUKS unlock needs (disko.nix /
+    # INSTALL.md). Setting boot.initrd.systemd.enable now fails evaluation.
   };
 
   hardware = {

@@ -38,7 +38,7 @@ pkgs: with pkgs; [
   go
   go-task
   python3
-  earthly
+  earthbuild # community fork of the discontinued earthly; still provides `earthly`
 
   # kubernetes
   crane
