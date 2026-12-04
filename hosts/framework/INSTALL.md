@@ -2,10 +2,22 @@
 
 ## Before it arrives
 
-1. In `default.nix`, set the `nixos-hardware` module to your exact board.
-2. In `disko.nix`, set the swap size to at least your RAM if you want hibernate.
-3. Push this branch so the installer can clone it.
-4. Check with IT that a NixOS laptop is allowed on work systems (MDM or endpoint
+Gather these first. Current values are in brackets.
+
+1. **Exact model** (13, 12 or 16; AMD 7040, AMD AI 300 or Intel). In
+   `default.nix`, set the `nixos-hardware` module to match
+   [framework-13-7040-amd].
+2. **RAM size.** In `disko.nix`, set the swap size to at least your RAM if you
+   want hibernate [32G].
+3. **Installer version.** `system.stateVersion` in `default.nix` must match the
+   NixOS release on the USB stick [26.11]. Set it once; never change it later.
+4. **Time zone** in `default.nix` [America/New_York].
+5. Pick a **disk passphrase** (typed at every boot until TPM unlock is set up)
+   and a **user password**.
+6. Note your **GPG key ID** on the Mac (`gpg --list-secret-keys`); you need it
+   to move the key.
+7. Commit and push to `main`: the installer clones the repo from GitHub.
+8. Check with IT that a NixOS laptop is allowed on work systems (MDM or endpoint
    requirements). No Appgate client is installed on the Framework.
 
 ## Install
@@ -58,7 +70,11 @@ cover the Framework-specific parts.
    (not by email or chat), then on the Framework `gpg --import key.asc`,
    `gpg --edit-key <key-id>` and `trust` it, and delete `key.asc` on both.
 5. Optional: copy your shell history, `~/.local/share/atuin/history.db`.
-6. Rebuild from now on with
+6. Check the fingerprint reader's USB port with `lsusb -t` (look for Goodix
+   27c6). `modules/nixos/fprint-laptop-lid.nix` assumes `1-4`, the port on the
+   Framework 13 AMD; change `usbPort` if yours differs.
+7. Rebuild from now on with `nh os switch` (alias `rb`), which shows a package
+   diff before switching. The plain equivalent is
    `sudo nixos-rebuild switch --flake ~/personal/nix-dotfiles#framework`.
 
 ## Secure Boot, then TPM unlock (do these in order)

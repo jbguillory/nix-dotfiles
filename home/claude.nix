@@ -158,8 +158,9 @@ in
       - Docker runs natively (no Docker Desktop); my user is in the docker group.
       - Validate config changes without switching:
         `nix build ~/personal/nix-dotfiles#nixosConfigurations.framework.config.system.build.toplevel`.
-        Apply with `sudo nixos-rebuild switch --flake ~/personal/nix-dotfiles#framework`,
-        but ask me before switching (a permission rule enforces this).
+        Apply with `nh os switch` (or `sudo nixos-rebuild switch --flake
+        ~/personal/nix-dotfiles#framework`), but ask me before switching (a
+        permission rule enforces this).
       - Hooks check your work on `~/personal/nix-dotfiles`: every `.nix` edit is
         parsed and nixfmt-checked, and before you finish, the whole system is
         evaluated. When one reports an error, fix it; don't work around it.

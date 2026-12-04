@@ -45,6 +45,12 @@ new machine, work through this list:
       `hosts/framework/INSTALL.md`.
 - [ ] **gitflow skill state** (team label, commit scopes, tracked issues):
       copy `~/.local/state/gitflow/` from the old machine.
+- [ ] **SSH keys** (git and glab reach the work GitLab over SSH): generate a
+      new key on the new machine (`ssh-keygen -t ed25519`) and add its public
+      key to GitHub/GitLab, rather than copying `~/.ssh` over.
+- [ ] **Cloud and cluster logins**: log in again rather than copying cached
+      tokens (`aws sso login`, `az login`, `gcloud auth login`, `glab auth
+      login`). Copy only kubeconfigs that have no embedded credentials.
 - [ ] Optional: **shell history**, `~/.local/share/atuin/history.db`.
 
 ## Leak guard
