@@ -127,16 +127,19 @@
         "nix-command"
         "flakes"
       ];
-      trusted-users = [
-        "root"
-        username
-      ];
+      # trusted-users is left at its default (root only): a trusted user can
+      # point Nix at any substituter or build hook, which the Nix manual calls
+      # "essentially equivalent to giving that user root access". nh and sudo
+      # rebuilds don't need it. Add the user back only for a remote builder.
     };
     gc = {
       automatic = true;
       dates = "weekly";
       options = "--delete-older-than 14d";
     };
+    # Deduplicate the store on a timer rather than on every build
+    # (auto-optimise-store), which slows builds.
+    optimise.automatic = true;
   };
 
   environment.systemPackages = with pkgs; [
